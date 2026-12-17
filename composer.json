@@ -20,7 +20,7 @@
     "require": {
         "php": "^8.4",
         "ext-json": "*",
-        "laravel-lang/publisher": "^16.0"
+        "laravel-lang/publisher": "^16.0 || ^20.5"
     },
     "require-dev": {
         "ext-mbstring": "*",
@@ -43,6 +43,7 @@
     },
     "scripts": {
         "glossary": "@php generate-glossary",
+        "publisher-20": "@php generate-publisher-20",
         "test": "phpunit",
         "lint": "pint"
     },

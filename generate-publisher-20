@@ -1,0 +1,45 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use GenericTermTranslations\Tools\Publisher20\FilesBuilder;
+
+require __DIR__.'/vendor/autoload.php';
+
+$builder = new FilesBuilder(__DIR__);
+
+try {
+    $files = $builder->build();
+    $stray = $builder->strayFiles();
+} catch (Throwable $exception) {
+    fwrite(STDERR, $exception->getMessage()."\n");
+
+    exit(1);
+}
+
+foreach ($stray as $relativePath) {
+    if (! unlink(__DIR__.'/'.$relativePath)) {
+        fwrite(STDERR, "Unable to delete {$relativePath}.\n");
+
+        exit(1);
+    }
+}
+
+foreach ($files as $relativePath => $contents) {
+    $path = __DIR__.'/'.$relativePath;
+
+    if (! is_dir(dirname($path)) && ! mkdir(dirname($path), recursive: true)) {
+        fwrite(STDERR, "Unable to create the directory of {$relativePath}.\n");
+
+        exit(1);
+    }
+
+    if (file_put_contents($path, $contents) === false) {
+        fwrite(STDERR, "Unable to write {$relativePath}.\n");
+
+        exit(1);
+    }
+}
+
+printf("Publisher 20 files written: %d, stale files deleted: %d.\n", count($files), count($stray));

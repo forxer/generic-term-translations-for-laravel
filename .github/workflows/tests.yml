@@ -43,3 +43,7 @@ jobs:
       # GLOSSARY.md from GlossaryUpToDateTest.
       - name: Run the glossary generator
         run: composer glossary
+
+      # Same reason: regenerating first would hide stale files from Publisher20UpToDateTest.
+      - name: Run the publisher 20 generator
+        run: composer publisher-20

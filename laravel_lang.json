@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/Laravel-Lang/mona/main/resources/laravel-lang.schema.json",
+    "plugins": [
+        {
+            "files": [
+                {
+                    "source": "publisher-20/action.php",
+                    "target": "{locale}/action.php"
+                },
+                {
+                    "source": "publisher-20/back.php",
+                    "target": "{locale}/back.php"
+                },
+                {
+                    "source": "publisher-20/civilities.php",
+                    "target": "{locale}/civilities.php"
+                },
+                {
+                    "source": "publisher-20/email.php",
+                    "target": "{locale}/email.php"
+                },
+                {
+                    "source": "publisher-20/env.php",
+                    "target": "{locale}/env.php"
+                },
+                {
+                    "source": "publisher-20/errors.php",
+                    "target": "{locale}/errors.php"
+                },
+                {
+                    "source": "publisher-20/misc.php",
+                    "target": "{locale}/misc.php"
+                },
+                {
+                    "source": "publisher-20/number.php",
+                    "target": "{locale}/number.php"
+                },
+                {
+                    "source": "publisher-20/placeholder.php",
+                    "target": "{locale}/placeholder.php"
+                },
+                {
+                    "source": "publisher-20/status.php",
+                    "target": "{locale}/status.php"
+                },
+                {
+                    "source": "publisher-20/unit.php",
+                    "target": "{locale}/unit.php"
+                }
+            ]
+        }
+    ]
+}

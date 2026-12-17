@@ -1,12 +1,18 @@
 # GLOSSARY.md is compared byte for byte with the generator output, which emits LF.
 *.md                text eol=lf
 
+# The publisher 20 files are compared byte for byte with the generator output, which emits LF.
+/laravel_lang.json              text eol=lf
+/locales/*/default.json         text eol=lf
+/source/publisher-20/*.php      text eol=lf
+
 /.editorconfig      export-ignore
 /.gitattributes     export-ignore
 /.github/           export-ignore
 /.gitignore         export-ignore
 /CLAUDE.md          export-ignore
 /generate-glossary  export-ignore
+/generate-publisher-20 export-ignore
 /phpunit.xml        export-ignore
 /pint.json          export-ignore
 /tests/             export-ignore

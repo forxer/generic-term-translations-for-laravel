@@ -1,7 +1,7 @@
 CHANGELOG
 =========
 
-2.1.0 (unreleased)
+2.1.0 (2026-12-17)
 ------------------
 
 - Added support for `laravel-lang/publisher` `^20.5`, alongside `^16.0`: a `laravel_lang.json` manifest, sources and dictionaries generated for it (see the [README](README.md#laravel-lang-16-and-20) for its differences)

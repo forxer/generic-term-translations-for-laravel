@@ -1,6 +1,15 @@
 CHANGELOG
 =========
 
+2.1.0 (unreleased)
+------------------
+
+- Added support for `laravel-lang/publisher` `^20.5`, alongside `^16.0`: a `laravel_lang.json` manifest, sources and dictionaries generated for it (see the [README](README.md#laravel-lang-16-and-20) for its differences)
+- Added the `composer publisher-20` generator and a test asserting its output is up to date
+- Fixed the French typography of `back.home`, `errors.403_message`, `errors.404_message`, `errors.500_message`, `misc.quoted` and `placeholder.search_placeholder`, now locked by a test
+- Fixed the misspelled "empéché" in the French `errors.500_message`
+
+
 2.0.0 (2026-08-26)
 ------------------
 

@@ -92,14 +92,14 @@ The package is a `--dev` dependency; the translations it publishes into `lang/` 
 
 ```bash
 php artisan lang:add fr        # first install, per locale
-php artisan lang:update        # after upgrading the package — merges, does not replace
+php artisan lang:update        # after upgrading the package: rewrites this package's keys, keeps your own keys
 php artisan lang:reset         # rebuilds from scratch, DISCARDS local edits
 php artisan lang:rm fr         # drops a locale
 ```
 
 ## Overriding a term
 
-Do not edit `lang/{locale}/{domain}.php` — `lang:reset` and clean reinstalls overwrite those files. Define your own key in a separate translation file and use that instead:
+Do not edit `lang/{locale}/{domain}.php`: `lang:update`, `lang:reset` and clean reinstalls overwrite those files. Define your own key in a separate translation file and use that instead:
 
 ```php
 // lang/fr/custom.php
@@ -121,5 +121,5 @@ trans('custom.delete_account');
 - **Hardcoding a label that already exists.** Search `GLOSSARY.md` first; 159 terms are already translated.
 - **Forgetting `e()` on a parameter.** The value is interpolated as-is; user-controlled data becomes an XSS vector.
 - **Using the masculine key for a feminine subject.** It passes review in English and mistranslates in French.
-- **Editing the published files.** They are package-managed and get overwritten.
+- **Editing the published files.** They are package-managed and get overwritten on every `lang:update`.
 - **Upgrading from `1.x` without reading `UPGRADE.md`.** Two keys were renamed in `2.0` (`placeholder.search` → `placeholder.search_placeholder`, `action.see_website_addresss` → `action.see_website_address`) and neither fails loudly: `lang:update` leaves the orphaned keys in place, so old calls keep resolving until a `lang:reset` removes them.

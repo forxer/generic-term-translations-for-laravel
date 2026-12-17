@@ -24,7 +24,22 @@ Requirements
 ------------
 
 - PHP `^8.4`
-- `laravel-lang/publisher` `^16.0`
+- `laravel-lang/publisher` `^16.0 || ^20.5`
+
+Laravel Lang 16 and 20
+----------------------
+
+Both versions of the publisher publish the same `en` and `fr` values, through two mechanisms:
+
+- `laravel-lang/publisher` 16 loads the plugin registered by the package's service provider, which reads `source/` and `locales/{locale}/php.json`.
+- `laravel-lang/publisher` 20 discovers the package through its `laravel_lang.json` manifest, which points to generated copies of the sources (`source/publisher-20/`) and to dictionaries keyed by source value (`locales/{locale}/default.json`).
+
+With both versions, `php artisan lang:update` rewrites every key this package provides in your `lang/{locale}/` files, so a hand-edited wording is lost on the next update; keys your application added to those files are kept. Keep your own wording in a separate translation file (with version 20, adding the file to `localization_main.skip` also lets you manage it yourself).
+
+With `laravel-lang/publisher` 20, mind these differences:
+
+- A package installed through a symlinked `path` repository is ignored: the publisher rejects linked manifests. Use `"symlink": false` in the repository options.
+- A locale this package does not translate receives Laravel-Lang's shared translation of the English value where one exists, and the English value otherwise, where version 16 publishes the English values. Its 12 `_fem` terms show their generated source value instead (`all (feminine)` rather than `all`).
 
 Usage
 -----
@@ -85,9 +100,11 @@ Development steps
 3. Run the console command `php vendor/bin/lang sync`
 4. Translate modifications in `locales/{locale}/php.json`
 5. Run `composer glossary` to regenerate [GLOSSARY.md](GLOSSARY.md)
-6. Run `composer test` to check key consistency across locales and that the glossary is up to date
-7. Run `composer lint` to format the code
-8. Commit changes
+6. Run `composer publisher-20` to regenerate the `laravel-lang/publisher` 20 files
+7. Run `composer test` to check key consistency across locales, the French typography, and that the generated files are up to date
+8. Run `composer lint` to format the code
+9. Commit changes
 
-`GLOSSARY.md` is a generated file: it is built from `source/` and `locales/`, and must
-never be edited by hand. `composer test` fails when it no longer matches them.
+`GLOSSARY.md`, `laravel_lang.json`, `source/publisher-20/` and `locales/{locale}/default.json`
+are generated files: they are built from `source/` and `locales/{locale}/php.json`, and must
+never be edited by hand. `composer test` fails when they no longer match them.

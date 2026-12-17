@@ -105,7 +105,7 @@ trans('action.copy_something', ['something' => e($something)]);
 | Key | en | fr | Params |
 | --- | --- | --- | --- |
 | `simple` | back | retour | |
-| `home` | back to home | retour à l'accueil | |
+| `home` | back to home | retour à l’accueil | |
 | `top` | back to top | retour en haut | |
 | `list` | back to the list | retour à la liste | |
 | `something` | back to :something | retour :something | `:something` |
@@ -159,15 +159,15 @@ trans('back.somethings', ['somethings' => e($somethings)]);
 | `402_message` | Payment is required to access this content. | Un paiement est requis pour accéder à ce contenu. | |
 | `402_title` | 402 error - Payment Required | Erreur 402 - Paiement requis | |
 | `403_title` | 403 error - Acces denied | Erreur 403 - Accès refusé | |
-| `403_message` | Sorry, but you do not have permission to view this document. | Désolé mais vous n'avez pas l'autorisation de consulter ce document. | |
+| `403_message` | Sorry, but you do not have permission to view this document. | Désolé mais vous n’avez pas l’autorisation de consulter ce document. | |
 | `404_title` | 404 error - Document not found | Erreur 404 - Document non trouvé | |
-| `404_message` | Sorry but the document you are looking for does not exist. | Désolé mais le document que vous cherchez n'existe pas. | |
+| `404_message` | Sorry but the document you are looking for does not exist. | Désolé mais le document que vous cherchez n’existe pas. | |
 | `419_title` | 419 error - Your session has expired | Erreur 419 - Votre session a expiré | |
 | `419_message` | Sorry, please login again. | Désolé, veuillez vous identifier à nouveau. | |
 | `429_message` | Too many requests. Please try again in a moment. | Trop de requêtes. Veuillez réessayer dans un instant. | |
 | `429_title` | 429 error - Too Many Requests | Erreur 429 - Trop de requêtes | |
 | `500_title` | 500 error - Internal server error | Erreur 500 - Erreur de serveur interne | |
-| `500_message` | The HTTP server encountered an unexpected condition that prevented it from processing the request. | Le serveur HTTP a rencontré une condition inattendue qui l'a empéché de traiter la requête. | |
+| `500_message` | The HTTP server encountered an unexpected condition that prevented it from processing the request. | Le serveur HTTP a rencontré une condition inattendue qui l’a empêché de traiter la requête. | |
 | `503_title` | Maintenance | Maintenance | |
 | `503_message` | Back in a few minutes ... | De retour dans quelques minutes… | |
 
@@ -198,7 +198,7 @@ trans('back.somethings', ['somethings' => e($somethings)]);
 | `page_n` | Page :number | Page :number | `:number` |
 | `developed_by` | Developed by :author | Développé par :author | `:author` |
 | `under_maintenance` | under maintenance… | en maintenance… | |
-| `quoted` | ":string" | ":string" | `:string` |
+| `quoted` | ":string" | « :string » | `:string` |
 
 <details>
 <summary>Usage examples for parameterized keys</summary>
@@ -224,7 +224,7 @@ trans('misc.quoted', ['string' => e($string)]);
 
 | Key | en | fr | Params |
 | --- | --- | --- | --- |
-| `search_placeholder` | Search... | Rechercher... | |
+| `search_placeholder` | Search... | Rechercher… | |
 
 ## Status
 
